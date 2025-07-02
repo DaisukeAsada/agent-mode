@@ -27,7 +27,21 @@
           "source.fixAll": "explicit"
         },
         "editor.formatOnSave": true,
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "github.copilot.chat.codeGeneration.instructions": [
+          {
+            "file": "./docs/01-basic-design.md"
+          },
+          {
+            "file": "./docs/02-detail-design.md"
+          },
+          {
+            "file": "./docs/03-coding-standard.md"
+          },
+          {
+            "file": "./docs/04-implementation-plan.md"
+          }
+        ]
       }
     }
   }
