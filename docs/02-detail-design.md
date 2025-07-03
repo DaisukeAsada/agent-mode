@@ -137,7 +137,7 @@
 
    - フォーム全体のバリデーション実行
    - エラーがなければAPIを呼び出してユーザーを保存
-     - 新規登録: POST /users/{userId}
+     - 新規登録: POST /users
      - 編集: PUT /users/{userId}
    - 成功時: 詳細画面に遷移（新規登録時）または前の画面に戻る（編集時）
    - 失敗時: エラーメッセージを表示
@@ -389,11 +389,11 @@ export const useUserStore = defineStore('user', {
       }
     },
 
-    async createUser(userId: string, userData: UserInput) {
+    async createUser(user: UserInput) {
       this.loading = true
       this.error = null
       try {
-        const response = await userApi.create(userId, userData)
+        const response = await userApi.create(user)
         this.users.push(response.data)
         this.currentUser = response.data
         return response.data
@@ -583,7 +583,7 @@ export const userApi = {
 
   getById: (userId: string) => apiClient.get<User>(`/users/${userId}`),
 
-  create: (userId: string, user: UserInput) => apiClient.post<User>(`/users/${userId}`, user),
+  create: (user: UserInput) => apiClient.post<User>('/users', user),
 
   update: (userId: string, user: UserInput) => apiClient.put<User>(`/users/${userId}`, user),
 
@@ -859,7 +859,7 @@ export default {
           })
           router.push(`/users/${form.userId}`)
         } else {
-          await userStore.createUser(form.userId, {
+          await userStore.createUser({
             userName: form.userName,
             email: form.email,
             deleted: form.deleted,

@@ -143,8 +143,7 @@ const API_BASE = '/api/v1'
 export const userApi = {
   getAll: () => axios.get<User[]>(`${API_BASE}/users`),
   getById: (userId: string) => axios.get<User>(`${API_BASE}/users/${userId}`),
-  create: (userId: string, user: UserInput) =>
-    axios.post<User>(`${API_BASE}/users/${userId}`, user),
+  create: (user: UserInput) => axios.post<User>(`${API_BASE}/users`, user),
   update: (userId: string, user: UserInput) => axios.put<User>(`${API_BASE}/users/${userId}`, user),
   delete: (userId: string) => axios.delete(`${API_BASE}/users/${userId}`),
 }
