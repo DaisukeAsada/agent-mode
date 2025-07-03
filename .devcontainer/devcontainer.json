@@ -41,6 +41,11 @@
           {
             "file": "./docs/04-implementation-plan.md"
           }
+        ],
+        "github.copilot.chat.commitMessageGeneration.instructions": [
+          {
+            "file": "./docs/11-commit-message-standard.md"
+          }
         ]
       }
     }
