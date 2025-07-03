@@ -10,7 +10,7 @@
     @update:page="onPageChange"
     data-testid="user-table"
   >
-    <template #actions="{ item }">
+    <template #item="{ item }">
       <v-btn color="primary" @click="emit('view', item.userId)" size="small" data-testid="view-btn">
         詳細
       </v-btn>
