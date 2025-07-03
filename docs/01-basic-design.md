@@ -30,6 +30,7 @@ Vue.jsを使用したSPAとして構築され、バックエンドAPIと連携�
   - Vuetify 3.x
 
 - **開発ツール**
+
   - ESLint
   - Prettier
 
@@ -148,6 +149,12 @@ export const userApi = {
   delete: (userId: string) => axios.delete(`${API_BASE}/users/${userId}`),
 }
 ```
+
+## 環境変数管理
+
+- `.env` ファイルを利用し、APIエンドポイントや各種設定値などの環境依存情報を管理します。
+  - 例: `VUE_APP_API_DOMAIN=https://api.example.com`
+  - 環境変数は `process.env` で参照可能です。
 
 ## 非機能要件
 
