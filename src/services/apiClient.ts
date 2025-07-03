@@ -1,22 +1,36 @@
+/**
+ * 共通のAxios APIクライアントインスタンス。
+ *
+ * - APIサーバーとの通信を一元管理します。
+ * - リクエスト/レスポンスのインターセプターで共通処理やエラーハンドリングを実装。
+ * - 各サービス層でimportして利用してください。
+ *
+ * @example
+ * import apiClient from '@/services/apiClient'
+ * apiClient.get('/users')
+ *
+ * @returns {import('axios').AxiosInstance} Axiosインスタンス
+ */
 import axios from 'axios'
 
+// Axiosインスタンス生成
 const apiClient = axios.create({
-  baseURL: '/api/v1',
+  baseURL: '/api/v1', // APIのベースURL
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json',
   },
-  timeout: 10000, // 10秒
+  timeout: 10000, // タイムアウト: 10秒
 })
 
 // リクエストインターセプター
 apiClient.interceptors.request.use(
   (config) => {
-    // ここでリクエスト前の処理を行う
-    // 例: トークンの追加など
+    // リクエスト送信前の共通処理（例: トークン付与など）
     return config
   },
   (error) => {
+    // リクエストエラー時の処理
     return Promise.reject(error)
   },
 )
@@ -24,11 +38,11 @@ apiClient.interceptors.request.use(
 // レスポンスインターセプター
 apiClient.interceptors.response.use(
   (response) => {
-    // ここで正常レスポンスの処理を行う
+    // 正常レスポンス時の共通処理
     return response
   },
   (error) => {
-    // エラーレスポンスの処理
+    // エラーレスポンス時の共通処理
     // AxiosError型かどうかをチェック
     if (axios.isAxiosError(error)) {
       const { response } = error
@@ -70,16 +84,4 @@ apiClient.interceptors.response.use(
   },
 )
 
-/**
- * 共通のAxios APIクライアントインスタンス。
- *
- * @description
- * AxiosのインスタンスとしてAPIサーバーとの通信を行います。
- * 各サービスでimportしてAPI通信に利用してください。
- *
- * @example
- * import apiClient from '@/services/apiClient'
- * apiClient.get('/users')
- * @returns {import('axios').AxiosInstance} Axiosインスタンス
- */
 export default apiClient
