@@ -12,6 +12,7 @@
  * @returns {import('axios').AxiosInstance} Axiosインスタンス
  */
 import axios from 'axios'
+import { setupApiMock } from '@/services/apiMock'
 
 // Axiosインスタンス生成
 const apiClient = axios.create({
@@ -22,6 +23,13 @@ const apiClient = axios.create({
   },
   timeout: 10000, // タイムアウト: 10秒
 })
+
+// モックAPIを有効化
+console.log(import.meta.env.MODE)
+console.log(import.meta.env.VITE_USE_API_MOCK)
+if (import.meta.env.MODE === 'development' || import.meta.env.VITE_USE_API_MOCK === 'true') {
+  setupApiMock(apiClient)
+}
 
 // リクエストインターセプター
 apiClient.interceptors.request.use(
