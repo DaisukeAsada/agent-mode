@@ -10,10 +10,29 @@
     @update:page="onPageChange"
     data-testid="user-table"
   >
+    <template #headers>
+      <tr>
+        <th v-for="header in headers" :key="header.value">{{ header.text }}</th>
+      </tr>
+    </template>
     <template #item="{ item }">
-      <v-btn color="primary" @click="emit('view', item.userId)" size="small" data-testid="view-btn">
-        詳細
-      </v-btn>
+      <tr>
+        <td>{{ item.userId }}</td>
+        <td>{{ item.userName }}</td>
+        <td>{{ item.email }}</td>
+        <td>{{ new Date(item.createdAt).toLocaleString() }}</td>
+        <td>{{ new Date(item.updatedAt).toLocaleString() }}</td>
+        <td>
+          <v-btn
+            color="primary"
+            @click="$emit('view', item.userId)"
+            size="small"
+            data-testid="view-btn"
+          >
+            詳細
+          </v-btn>
+        </td>
+      </tr>
     </template>
     <template #no-data>
       <v-alert type="info">ユーザーが見つかりません</v-alert>
