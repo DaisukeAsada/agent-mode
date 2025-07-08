@@ -10,8 +10,6 @@
  * アプリケーション共通ヘッダー
  * @prop title ヘッダータイトル
  */
-import { defineProps } from 'vue'
-
 defineProps<{ title: string }>()
 </script>
 

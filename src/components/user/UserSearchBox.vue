@@ -24,7 +24,6 @@
  * @emits search 検索実行
  */
 import { ref, watch } from 'vue'
-import { defineProps, defineEmits } from 'vue'
 
 const props = defineProps<{ value: string }>()
 const emit = defineEmits(['input', 'search'])

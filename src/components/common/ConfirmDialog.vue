@@ -22,8 +22,6 @@
  * @emits cancel キャンセルボタンクリック
  * @emits update:isOpen 表示状態変更
  */
-import { defineProps, defineEmits } from 'vue'
-
 const { title, message, isOpen } = defineProps<{
   title: string
   message: string

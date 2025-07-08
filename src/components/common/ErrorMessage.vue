@@ -10,8 +10,6 @@
  * エラーメッセージ表示コンポーネント
  * @prop message エラーメッセージ
  */
-import { defineProps } from 'vue'
-
 defineProps<{ message: string }>()
 </script>
 

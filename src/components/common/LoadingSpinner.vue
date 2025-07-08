@@ -9,8 +9,6 @@
  * ローディングスピナー表示コンポーネント
  * @prop isVisible 表示状態
  */
-import { defineProps } from 'vue'
-
 defineProps<{ isVisible: boolean }>()
 </script>
 

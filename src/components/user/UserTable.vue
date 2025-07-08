@@ -51,7 +51,6 @@
  * @emits view ユーザー詳細表示
  * @emits update:page ページ変更
  */
-import { defineProps, defineEmits } from 'vue'
 import type { User } from '@/types'
 
 const props = defineProps<{
