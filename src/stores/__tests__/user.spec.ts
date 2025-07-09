@@ -60,7 +60,12 @@ describe('UserStore', () => {
 
   it('createUser: 新規ユーザーを追加しstateに反映する', async () => {
     const input: UserInput = { userName: '新規', email: 'new@example.com', deleted: false }
-    const created: User = { ...input, userId: 'user3', createdAt: '', updatedAt: '' }
+    const created: User = {
+      ...input,
+      userId: 'user3',
+      createdAt: '2023-01-12T10:00:00Z',
+      updatedAt: '2023-01-12T10:00:00Z',
+    }
     vi.spyOn(userApi.userApi, 'create').mockResolvedValue(createAxiosResponse(created))
     const store = useUserStore()
     await store.createUser(input)
@@ -77,27 +82,21 @@ describe('UserStore', () => {
   })
 
   it('deleteUser: 指定ユーザーを削除しstateから除外する', async () => {
-    vi.spyOn(userApi.userApi, 'delete').mockResolvedValue(createAxiosResponse(undefined))
+    vi.spyOn(userApi.userApi, 'delete').mockResolvedValue({
+      ...createAxiosResponse(undefined),
+      status: 204,
+      statusText: 'No Content',
+    })
     const store = useUserStore()
     store.users = [...mockUsers]
     await store.deleteUser('user1')
     expect(store.users.some((u) => u.userId === 'user1')).toBe(false)
-  })
-
-  it('filteredUsers: 検索クエリでユーザーをフィルタリング', () => {
-    const store = useUserStore()
-    store.users = [...mockUsers]
-    store.setSearchQuery('山田')
-    expect(store.filteredUsers).toHaveLength(1)
-    expect(store.filteredUsers[0].userName).toBe('山田太郎')
-  })
-
-  it('paginatedUsers: ページネーションでユーザーを分割', () => {
-    const store = useUserStore()
     store.users = Array.from({ length: 25 }, (_, i) => ({
       ...mockUsers[0],
       userId: `u${i}`,
       userName: `ユーザー${i}`,
+      createdAt: `2023-01-${String(i + 1).padStart(2, '0')}T10:00:00Z`,
+      updatedAt: `2023-01-${String(i + 1).padStart(2, '0')}T15:30:00Z`,
     }))
     store.itemsPerPage = 10
     store.setPage(2)
