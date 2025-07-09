@@ -25,8 +25,6 @@ const apiClient = axios.create({
 })
 
 // モックAPIを有効化
-console.log(import.meta.env.MODE)
-console.log(import.meta.env.VITE_USE_API_MOCK)
 if (import.meta.env.MODE === 'development' || import.meta.env.VITE_USE_API_MOCK === 'true') {
   setupApiMock(apiClient)
 }
