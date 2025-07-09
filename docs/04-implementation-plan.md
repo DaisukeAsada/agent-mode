@@ -734,7 +734,7 @@ deactivate UserDetail
 #### ステップ 17: ユーザーストアのテスト実装
 
 - **コードの編集**
-  - **編集対象ファイル:** `tests/stores/user.spec.ts` (新規)
+  - **編集対象ファイル:** `src/stores/__tests__/user.spec.ts` (新規)
   - **目的:** ユーザーストアの単体テストを実装する
   - **内容:**
     - 各アクション（fetchUsers, createUser, updateUser, deleteUser）のテスト
@@ -750,7 +750,7 @@ deactivate UserDetail
 
 - **コードの編集**
 
-  - **編集対象ファイル:** `tests/components/user/UserTable.spec.ts` (新規)
+  - **編集対象ファイル:** `src/components/user/__tests__/UserTable.spec.ts` (新規)
   - **目的:** ユーザーテーブルコンポーネントのテストを実装する
   - **内容:**
     - 正しくユーザーデータが表示されるかのテスト
@@ -762,7 +762,7 @@ deactivate UserDetail
     - イベントの検証
 
 - **コードの編集**
-  - **編集対象ファイル:** `tests/views/UserForm.spec.ts` (新規)
+  - **編集対象ファイル:** `src/views/__tests__/UserForm.spec.ts` (新規)
   - **目的:** ユーザーフォームのテストを実装する
   - **内容:**
     - バリデーションのテスト
