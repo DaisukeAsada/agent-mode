@@ -49,7 +49,7 @@ describe('UserTable', () => {
       },
     })
     // 1行目の詳細ボタンをクリック
-    const btn = wrapper.findAll('button').find((b) => b.text().includes('詳細'))
+    const btn = wrapper.find('button[data-testid="view-btn"]')
     expect(btn).toBeTruthy()
     await btn!.trigger('click')
     expect(wrapper.emitted('view')).toBeTruthy()
