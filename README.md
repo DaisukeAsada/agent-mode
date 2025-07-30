@@ -8,6 +8,9 @@
 / (プロジェクトルート)
 ├── .devcontainer/       # Dev Container（開発用コンテナ設定）
 ├── .github/             # GitHub関連
+│   ├── instructions/    # カスタム指示ファイル（設計書、コーディング規約など）
+│   └── prompts/         # プロンプトファイル
+├── docs/                # ドキュメント一式（コミットメッセージ規約、API設計書など）
 ├── public/              # 静的ファイル
 ├── src/                 # ソースコード
 │   ├── assets/          # 画像、スタイルなどの静的リソース
@@ -27,7 +30,8 @@
 ├── .prettierrc.js       # Prettier設定
 ├── tsconfig.json        # TypeScript設定
 ├── vite.config.ts       # Vite設定
-└── package.json         # 依存関係
+├── package.json         # 依存関係
+└── prompts.md           # ドキュメント作成用プロンプト
 ```
 
 ---
