@@ -1,63 +1,93 @@
-# frontend
+# プロジェクト概要
 
-This template should help get you started developing with Vue 3 in Vite.
+このプロジェクトは Vue 3 + Vite を用いたフロントエンドテンプレートです。
 
-## Recommended IDE Setup
+## フォルダ構成
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+```
+/ (プロジェクトルート)
+├── .devcontainer/       # Dev Container（開発用コンテナ設定）
+├── .github/             # GitHub関連
+├── public/              # 静的ファイル
+├── src/                 # ソースコード
+│   ├── assets/          # 画像、スタイルなどの静的リソース
+│   ├── components/      # 再利用可能なコンポーネント
+│   │   ├── common/      # 共通コンポーネント
+│   │   └── user/        # ユーザー関連コンポーネント
+│   ├── composables/     # 再利用可能なロジック
+│   ├── views/           # ページコンポーネント
+│   ├── router/          # ルーティング設定
+│   ├── stores/          # Pinia ストア
+│   ├── services/        # APIサービス
+│   ├── types/           # 型定義
+│   ├── utils/           # ユーティリティ関数
+│   ├── App.vue          # ルートコンポーネント
+│   └── main.ts          # エントリーポイント
+├── .eslintrc.js         # ESLint設定
+├── .prettierrc.js       # Prettier設定
+├── tsconfig.json        # TypeScript設定
+├── vite.config.ts       # Vite設定
+└── package.json         # 依存関係
+```
 
-## Type Support for `.vue` Imports in TS
+---
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## 開発環境のセットアップ
 
-## Customize configuration
+推奨エディタ: [VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar)（Veturは無効化してください）
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+## TypeScriptでの`.vue`型サポート
 
-## Project Setup
+TypeScriptは標準で`.vue`ファイルの型情報を扱えないため、型チェックには`tsc`の代わりに`vue-tsc`を利用します。エディタ上でもVolar拡張が必要です。
+
+## Vite 設定のカスタマイズ
+
+詳細は [Vite公式ドキュメント](https://vite.dev/config/) を参照してください。
+
+## プロジェクトセットアップ
 
 ```sh
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+### 開発用サーバーの起動
 
 ```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+### 本番ビルド（型チェック・ビルド・最小化）
 
 ```sh
 npm run build
 ```
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+### ユニットテストの実行（[Vitest](https://vitest.dev/)）
 
 ```sh
 npm run test:unit
 ```
 
-### Run End-to-End Tests with [Playwright](https://playwright.dev)
+### E2Eテストの実行（[Playwright](https://playwright.dev)）
 
 ```sh
-# Install browsers for the first run
+# 初回のみブラウザをインストール
 npx playwright install
 
-# When testing on CI, must build the project first
+# CI等でテストする場合は事前にビルド
 npm run build
 
-# Runs the end-to-end tests
+# E2Eテストの実行
 npm run test:e2e
-# Runs the tests only on Chromium
+# Chromiumのみでテスト
 npm run test:e2e -- --project=chromium
-# Runs the tests of a specific file
+# 特定ファイルのみテスト
 npm run test:e2e -- tests/example.spec.ts
-# Runs the tests in debug mode
+# デバッグモードでテスト
 npm run test:e2e -- --debug
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+### Lint（[ESLint](https://eslint.org/)）
 
 ```sh
 npm run lint
